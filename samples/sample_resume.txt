@@ -1,0 +1,17 @@
+Aerva Neha
+B.Tech in Computer Science and Design | Hyderabad, India
+GitHub: https://github.com/aervaneha018
+
+TECHNICAL SKILLS
+Languages: Python, Java, SQL, JavaScript
+Frameworks & AI: FastAPI, Streamlit, Scikit-learn, PyTorch, TensorFlow, RAG, Prompt Engineering
+Databases & Tools: PostgreSQL, MongoDB, MySQL, Git, GitHub, Docker, REST API
+
+PROJECTS
+SmartDose: AI/ML Framework for Optimized Anesthesia Delivery
+- Built regression and ensemble pipelines in Python and Scikit-learn, improving prediction accuracy by 24% across 4,500+ patient records.
+- Exposed inference endpoints via FastAPI and validated inputs with automated unit checks.
+
+Antenna Performance Prediction Using Machine Learning
+- Trained feature-engineered ML models using NumPy, Pandas, and Scikit-learn to forecast S11 return loss parameters.
+
