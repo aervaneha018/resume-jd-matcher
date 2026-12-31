@@ -1,6 +1,6 @@
 # Resume vs. Job Description Matcher (FDE1 Take-Home)
 
-Live Demo: https://streamlit.app
+Live Demo: https://resume-jd-matcher-bu4nm8pyrk76dvo7pvtriw.streamlit.app/
 
 A zero-API-key **Streamlit** prototype that parses candidate resumes (PDF/TXT or pasted text) against a Job Description (JD), computes an explainable match score, surfaces exact skill gaps with resume evidence, generates 3 targeted screening questions, and exports a recruiter-ready 5-line summary.
 
