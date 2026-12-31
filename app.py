@@ -250,3 +250,53 @@ if st.button("Evaluate Candidate", type="primary"):
         with c_left:
             st.subheader("Matched Skills & Evidence")
             if effective_matched:
+                for s in effective_matched:
+                    tag = " (verified override)" if s in verified_overrides else ""
+                    snippet = find_evidence_snippet(resume_text, s)
+                    st.markdown(f"- **{s}**{tag} — *{snippet}*")
+            else:
+                st.write("No direct JD skill matches found.")
+
+        with c_right:
+            st.subheader("Missing / Gap Skills")
+            if effective_missing:
+                for s in effective_missing:
+                    st.markdown(f"- **{s}**")
+            else:
+                st.success("Zero skill gaps detected against parsed JD skills!")
+
+        claims = extract_metric_claims(resume_text)
+        questions = build_screening_questions(effective_missing, claims, effective_matched)
+
+        st.subheader("3 Tailored Screening Questions")
+        for idx, q in enumerate(questions, 1):
+            st.markdown(f"{idx}. {q}")
+
+        summary_lines = [
+            f"1. Match Score: {final_score}% (Skills: {len(effective_matched)}/{len(jd_skills)}, Context: {round(semantic_score, 1)}%).",
+            f"2. Core Strengths: {', '.join(effective_matched[:6]) if effective_matched else 'Limited direct keyword overlap'}.",
+            f"3. Key Skill Gaps: {', '.join(effective_missing[:6]) if effective_missing else 'None identified'}.",
+            f"4. Validation Focus: {questions[0]}",
+            f"5. Recommendation: {'Proceed to technical screen' if final_score >= 65 else 'Hold / clarify gaps before advancing'}.",
+        ]
+        summary_text = "\n".join(summary_lines)
+
+        st.subheader("Recruiter-Ready 5-Line Summary")
+        st.code(summary_text, language="text")
+
+        export_payload = json.dumps(
+            {
+                "overall_score": final_score,
+                "matched_skills": effective_matched,
+                "missing_skills": effective_missing,
+                "screening_questions": questions,
+                "five_line_summary": summary_lines,
+            },
+            indent=2,
+        )
+        st.download_button("Download Summary (.txt)", data=summary_text, file_name="candidate_summary.txt")
+        st.download_button("Download Full Report (.json)", data=export_payload, file_name="match_report.json")
+
+        with c_left:
+            st.subheader("Matched Skills & Evidence")
+            if effective_matched:
