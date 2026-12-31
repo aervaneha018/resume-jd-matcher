@@ -69,13 +69,11 @@ SAMPLES = {
     },
 }
 
-
 @dataclass
 class ParseResult:
     text: str
     error: str | None = None
     page_count: int = 0
-
 
 def parse_uploaded_resume(uploaded_file) -> ParseResult:
     if uploaded_file is None:
@@ -110,13 +108,11 @@ def parse_uploaded_resume(uploaded_file) -> ParseResult:
 
     return ParseResult("", "Unsupported file type. Please upload a .pdf or .txt file.")
 
-
 def normalize_text(text: str) -> str:
     cleaned = text.lower()
     for alias, canonical in SKILL_ALIASES.items():
         cleaned = re.sub(rf"\b{re.escape(alias)}\b", canonical, cleaned)
     return cleaned
-
 
 def extract_skills(text: str) -> set[str]:
     norm = normalize_text(text)
@@ -127,7 +123,6 @@ def extract_skills(text: str) -> set[str]:
             found.add(skill)
     return found
 
-
 def find_evidence_snippet(resume_text: str, skill: str) -> str:
     norm_skill = SKILL_ALIASES.get(skill.lower(), skill.lower())
     for line in resume_text.splitlines():
@@ -135,14 +130,12 @@ def find_evidence_snippet(resume_text: str, skill: str) -> str:
             return line.strip()[:140]
     return "Matched via normalized token"
 
-
 def extract_metric_claims(resume_text: str) -> list[str]:
     claims = []
     for line in resume_text.splitlines():
         if re.search(r"\b\d+(\.\d+)?%|\b\d{1,3}(,\d{3})+\b|\b\d+\+\b", line):
             claims.append(line.strip())
     return claims
-
 
 def build_screening_questions(missing_skills: list[str], claims: list[str], matched_skills: list[str]) -> list[str]:
     questions = []
@@ -167,7 +160,6 @@ def build_screening_questions(missing_skills: list[str], claims: list[str], matc
             f"[Depth Check — {anchor}] What was the hardest production bug or tradeoff you faced using {anchor}?"
         )
     return questions[:3]
-
 
 st.set_page_config(page_title="Resume vs. JD Matcher", layout="wide")
 st.title("Resume vs. Job Description Matcher")
@@ -250,4 +242,5 @@ if st.button("Evaluate Candidate", type="primary"):
         with c_left:
             st.subheader("Matched Skills & Evidence")
             if effective_matched:
+                for s in effective_matched:
 
